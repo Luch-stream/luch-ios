@@ -84,7 +84,7 @@ final class TVs {
         }
         configServer.onEnded = { [weak self] words in
             log("broadcast: ended \(words ?? "stopped")")
-            self?.broadcastStatus = words ?? tr("Трансляция остановлена", uk: "Трансляцію зупинено")
+            self?.broadcastStatus = words ?? tr("link.stopped")
             self?.broadcastFailed = words != nil
         }
         configServer.forgetAll = Self.forgetBroadcastPins
@@ -126,8 +126,7 @@ final class TVs {
 
     private func startConfigServer() {
         if !configServer.start() {
-            broadcastStatus = tr("Повтор экрана недоступен: порт \(BroadcastLink.port) занят другим приложением",
-                                 uk: "Дублювання екрана недоступне: порт \(BroadcastLink.port) зайнятий іншим застосунком")
+            broadcastStatus = tr("link.port-busy", BroadcastLink.port)
             broadcastFailed = true
         }
     }
@@ -206,7 +205,7 @@ final class TVs {
     /// The cast channel to the chosen TV, opened now when there is none (or the old one closed).
     func connect() async throws -> CastSession {
         if let session, !session.isOver, await session.isOpen { return session }
-        guard let r = chosen else { throw CastError.bad(tr("Выберите телевизор", uk: "Виберіть телевізор")) }
+        guard let r = chosen else { throw CastError.bad(tr("link.choose-tv")) }
         connecting = true
         defer { connecting = false }
         do {
@@ -237,8 +236,7 @@ final class TVs {
             // line: the broadcast is over, and the code would go nowhere.
             if !configServer.send(.code(code)) {
                 pairing?.step = "failed"
-                pairing?.reason = tr("Трансляция уже закончилась: код никуда не ушёл. Начните повтор экрана снова.",
-                                     uk: "Трансляція вже закінчилася: код нікуди не надіслано. Почніть дублювання екрана знову.")
+                pairing?.reason = tr("link.ended-already")
             }
             return
         }
@@ -255,8 +253,7 @@ final class TVs {
     /// same ScreenSender the broadcast extension uses on iOS 18–26.
     func startScreenMirror() {
         #if targetEnvironment(simulator)
-        broadcastStatus = tr("Повтор экрана недоступен в симуляторе: нужен iPhone с iOS 27",
-                             uk: "Дублювання екрана недоступне в симуляторі: потрібен iPhone з iOS 27")
+        broadcastStatus = tr("link.simulator")
         broadcastFailed = true
         #else
         guard let r = chosen, !mirroring else { return }
@@ -286,30 +283,26 @@ final class TVs {
     private func mirrorChanged(_ state: ScreenSendState, receiver: Receiver) {
         switch state {
         case .connecting:
-            broadcastStatus = tr("Подключаюсь к «\(receiver.name)»", uk: "Підключаюся до «\(receiver.name)»")
+            broadcastStatus = tr("link.connecting", receiver.name)
             broadcastFailed = false
         case let .pairing(step):
             pairing = Pairing(id: receiver.id, name: receiver.name, step: step, viaMirror: true)
             broadcastStatus = step == "allow"
-                ? tr("Разрешите подключение на «\(receiver.name)»",
-                     uk: "Дозвольте підключення на «\(receiver.name)»")
-                : tr("Введите код с экрана «\(receiver.name)»",
-                     uk: "Введіть код з екрана «\(receiver.name)»")
+                ? tr("link.allow-on", receiver.name)
+                : tr("link.type-code", receiver.name)
         case .waitingForAllow:
             pairing = Pairing(id: receiver.id, name: receiver.name, step: "allow", viaMirror: true)
-            broadcastStatus = tr("Нажмите «Разрешить» на «\(receiver.name)»",
-                                 uk: "Натисніть «Дозволити» на «\(receiver.name)»")
+            broadcastStatus = tr("link.press-allow", receiver.name)
         case let .streaming(codec, sealed):
             if pairing?.viaMirror == true { pairing = nil }
             let name = codec == "video/avc" ? "H.264" : "HEVC"
-            broadcastStatus = tr("Показываю на «\(receiver.name)»: \(name)",
-                                 uk: "Показую на «\(receiver.name)»: \(name)")
-                + (sealed ? tr(", зашифровано", uk: ", зашифровано")
-                    : tr(", без шифрования", uk: ", без шифрування"))
+            broadcastStatus = tr("link.showing", receiver.name, name)
+                + (sealed ? tr("link.sealed")
+                    : tr("link.plain"))
             broadcastFailed = false
         case let .ended(words):
             if pairing?.viaMirror == true { pairing = nil }
-            broadcastStatus = words ?? tr("Трансляция остановлена", uk: "Трансляцію зупинено")
+            broadcastStatus = words ?? tr("link.stopped")
             broadcastFailed = words != nil
             mirror = nil
             mirroring = false

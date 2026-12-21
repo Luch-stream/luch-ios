@@ -1,0 +1,248 @@
+/* Luch for iPhone and iPad: the words of the app and of the broadcast extension, in Russian, the source language.
+   A phone that has neither Russian nor Ukrainian among its languages gets these. The Ukrainian ones are in
+   uk.lproj/Localizable.strings; a word missing there is shown in Russian. %@ is what the code puts in (a name, a
+   number), in the order the code gives it; %% is a percent sign. Code: tr("key", …) (Words.swift). */
+
+/* SettingsView.swift */
+"settings.title" = "Настройки";
+"settings.video" = "Видео";
+"settings.frame-divider" = "Делитель потока";
+"settings.codec-auto-hint" = "Auto — порядок, который даёт железо. Выбор уходит приёмнику в welcome и меняет предпочтение отправителя.";
+"settings.frame-divider-hint" = "Трансляция экрана: 1 — 60 кадров/с, 1/2 — 30, 1/4 — 15. auto: 60, при нехватке памяти 30, затем 15, и обратно, когда память освободится.";
+"settings.background-video" = "Видео на ТВ, когда Луч в фоне";
+"settings.background-video-hint" = "Телевизор берёт видео с телефона всё время, пока его показывает. Чтобы iOS не остановила Луч, когда вы переключаетесь на другое приложение или блокируете экран, Луч держит беззвучный звуковой сеанс.";
+"settings.forget-tvs" = "Забыть телевизоры";
+"settings.forget-tvs-ask" = "Забыть все сопряжённые телевизоры?";
+"settings.forget" = "Забыть";
+"settings.forgotten" = "Забыто. Телевизор покажет новый код при следующем показе; повтор экрана забудет свои сопряжения, когда начнётся.";
+"settings.forget-tvs-hint" = "Нужно, если Луч на телевизоре переустановили или сбросили и телефон больше к нему не подключается. Каждый телевизор попросит код снова.";
+"settings.device" = "Устройство";
+"settings.version" = "Версия";
+"settings.how-to-start" = "Как начать";
+"settings.how-to-start-hint" = "Откройте Луч на компьютере и выберите это устройство — картинка появится здесь. Компьютер и приёмник должны быть в одной сети.";
+"settings.done" = "Готово";
+"settings.codecs" = "КОДЕКИ";
+"settings.audio" = "Звук";
+
+/* PairPrompt.swift */
+"pair.deny" = "Отклонить";
+"pair.allow" = "Разрешить";
+"pair.wants-screen" = "%@ хочет показать свой экран";
+"pair.wants-plain" = "%@ хочет подключиться без шифрования";
+"pair.wants-link" = "%@ хочет связаться с этим устройством";
+"pair.wants-screen-instead" = "%@ хочет показать свой экран вместо %@";
+"pair.type-code" = "Введите этот код на отправителе. После этого он подключается с шифрованием и больше не спрашивает.";
+"pair.old-luch" = "Это старая версия Луча, она не умеет связываться: показанное может увидеть любой в этой сети.";
+"pair.allow-for-code" = "Разрешите, и здесь появится код.";
+"pair.allow-ends-other" = "Разрешите, и показ %@ закончится.";
+"pair.code-label" = "Код %@";
+
+/* HomeView.swift */
+"home.receive-tab" = "Приём";
+"home.receive" = "Принимать";
+"home.send" = "Отправлять";
+"home.senders-nearby" = "Отправители рядом";
+"home.receivers-nearby" = "Приёмники рядом";
+"home.ready" = "Готов принимать";
+"home.seen-as" = "Телефон виден в сети как «%@»";
+"home.where-to-show" = "Куда показывать";
+"home.showing-on" = "Показываем на";
+"home.choose-receiver" = "Выберите приёмник ниже";
+"home.start-broadcast" = "Начать трансляцию";
+"home.none-found" = "Пока не найдены";
+"home.open-luch-on-computer" = "Откройте Луч на компьютере в этой же сети";
+"home.receiver-same-network" = "Приёмник должен быть в этой же сети";
+"home.no-address" = "без адреса";
+
+/* DesignSystem.swift */
+"design.live" = "Прямая трансляция";
+"design.ms" = "%@ мс";
+"design.ms-none" = "— мс";
+
+/* StreamView.swift */
+"stream.cmd-as-ctrl" = "⌘ как Ctrl";
+"stream.stop-control" = "Перестать управлять";
+"stream.control-sender" = "Управлять отправителем";
+"stream.ask-keyframe" = "Запросить ключевой кадр";
+"stream.disconnect" = "Отключиться";
+"stream.controls" = "Управление трансляцией";
+"stream.keyframe" = "Ключевой кадр";
+"stream.screen-broadcast" = "Трансляция экрана";
+"stream.end-viewing" = "Завершить просмотр и вернуться к ожиданию";
+
+/* Viewer.swift */
+"viewer.the-sender" = "отправителем";
+"viewer.sender" = "Отправитель";
+"viewer.touch-to-control" = "Коснитесь картинки, чтобы управлять: %@";
+"viewer.awaiting-control" = "Ждём разрешения на управление: %@…";
+"viewer.controlling" = "Управление: %@";
+"viewer.control-refused" = "%@ не разрешил управление";
+"viewer.control-taken" = "%@ забрал управление";
+"viewer.computer" = "Компьютер";
+
+/* ScreenMirror.swift */
+"mirror.choose-screen" = "Выберите экран для повтора";
+"mirror.encoder-failed" = "Не удалось запустить кодирование %@ на этом устройстве";
+"mirror.first-frame" = "первый кадр %@ байт";
+
+/* ContentView.swift */
+"ended.title" = "Трансляция завершена";
+"ended.waiting" = "Ожидание отправителя";
+"ended.search-again" = "Искать снова";
+"ended.start-failed" = "Не удалось запустить приём";
+"ended.check-network" = "Проверьте подключение к сети и попробуйте снова";
+"ended.try-again" = "Попробовать снова";
+
+/* Gallery/TVsView.swift */
+"tvs.searching" = "Ищем телевизоры в этой сети…";
+"tvs.nearby" = "Рядом";
+"tvs.need-luch" = "Нужен Луч на телевизоре, проекторе или компьютере в той же сети.";
+"tvs.copy-address" = "Скопировать адрес";
+"tvs.need-wifi" = "Нужна сеть Wi‑Fi, чтобы у страницы появился адрес.";
+"tvs.tv-browser" = "Браузер на телевизоре";
+"tvs.tv-browser-hint" = "Откройте этот адрес в браузере на телевизоре и примите предупреждение о сертификате. На странице нажмите «Смотреть» — появится код, разрешите его здесь. Вводить код в браузере не нужно. Затем выберите «Браузер ТВ» в списке и нажмите «Повтор экрана».";
+"tvs.stop-mirror" = "Остановить повтор";
+"tvs.mirror" = "Повтор экрана";
+"tvs.show-remote" = "Пульт показа";
+"tvs.stop-show" = "Остановить показ";
+"tvs.show-on" = "Показать на «%@»";
+"tvs.title" = "Телевизоры";
+"tvs.press-record" = "Нажмите круглую кнопку записи, чтобы начать трансляцию";
+"tvs.paired" = "Сопряжён · %@";
+"tvs.none-found" = "Телевизоры не найдены";
+"tvs.choose-tv" = "Выбрать ТВ";
+"tvs.chosen" = "Телевизор: %@";
+"tvs.choose-where" = "Куда показать";
+"tvs.allow-on" = "Разрешите подключение на «%@»";
+"tvs.failed" = "Не получилось";
+"tvs.type-code" = "Введите код с экрана «%@»";
+"tvs.code-once" = "Код нужен один раз: дальше телефон и телевизор узнают друг друга и шифруют всё, что идёт между ними.";
+"tvs.cancel" = "Отмена";
+"tvs.not-chosen" = "не выбран";
+
+/* Gallery/ZoomablePhoto.swift */
+"photo.zoom-label" = "Фото на телевизоре, увеличение %@";
+"photo.zoom-in" = "Увеличить";
+"photo.zoom-out" = "Уменьшить";
+
+/* Gallery/GalleryRemote.swift */
+"remote.no-video" = "%@ не показывает видео";
+"remote.no-photo" = "%@ не показывает фото";
+
+/* Gallery/ControllerView.swift */
+"controller.collapse" = "Свернуть";
+"controller.tv" = "Телевизор";
+"controller.icloud" = "Загрузка из iCloud · %@%%";
+"controller.making-jpeg" = "Готовим JPEG…";
+"controller.transcoding" = "Перекодирование · %@%%";
+"controller.uploading" = "Передаём на ТВ · %@%%";
+"controller.connecting" = "Подключение…";
+"controller.sending" = "Отправляем…";
+"controller.showing" = "Показывается";
+"controller.previous" = "Предыдущее";
+"controller.position-of" = "%@ из %@";
+"controller.stop-slideshow" = "Остановить слайд-шоу";
+"controller.every" = "Каждые";
+"controller.next" = "Следующее";
+"controller.position" = "Позиция";
+"controller.paused-on-tv" = "Пауза на телевизоре";
+"controller.loading" = "Загрузка…";
+"controller.play" = "Воспроизвести";
+"controller.forward-10" = "Вперёд на 10 секунд";
+"controller.speed" = "Скорость";
+"controller.speed-value" = "Скорость %@";
+"controller.subtitles" = "Субтитры";
+"controller.subtitles-off" = "Выключены";
+"controller.audio-and-subtitles" = "Звуковая дорожка и субтитры";
+"controller.seconds" = "%@ с";
+"controller.back-10" = "Назад на 10 секунд";
+"controller.photo" = "Фото";
+"controller.slideshow" = "Слайд-шоу";
+"controller.pause" = "Пауза";
+
+/* Gallery/WebBrowsers.swift */
+"web.browser" = "Браузер";
+
+/* Gallery/AssetServer.swift */
+"asset.original-photo" = "Оригинал %@ · %@";
+"asset.photo-as-jpeg" = "%@ → JPEG · %@, телевизор не читает %@";
+"asset.receiver-no-video" = "Этот приёмник не показывает видео";
+"asset.original-video" = "Оригинал · %@";
+"asset.saved-edited" = "Сохранено с правками · %@";
+"asset.transcoded" = "Перекодировано в %@";
+"asset.video-unavailable" = "Видео недоступно";
+"asset.no-video-track" = "В файле нет видео";
+"asset.ten-bit" = " 10 бит";
+"asset.transcode-failed" = "Не получилось перекодировать видео";
+"asset.photo-gone" = "Фото больше нет в медиатеке";
+"asset.photo-no-file" = "У фото нет файла";
+"asset.photo-unavailable" = "Фото недоступно";
+"asset.photo-unreadable" = "Не получилось прочитать фото";
+"asset.jpeg-failed" = "Не получилось сделать JPEG";
+"asset.fps" = "%@ к/с";
+"asset.photo-kind" = "фото";
+"asset.megapixels" = "%@×%@, %@ Мп";
+
+/* Gallery/WebAskWindow.swift */
+"webask.title" = "Пустить браузер на телевизоре?";
+"webask.code" = "Код %@";
+"webask.hint" = "Разрешите, только если на телевизоре показан тот же код. В браузере вводить ничего не нужно.";
+"webask.deny" = "Запретить";
+
+/* Gallery/AlbumGrid.swift */
+"album.counts" = "%@ фото, %@ видео";
+"album.video-length" = "Видео, %@";
+"album.limited" = "Луч видит только выбранные вами фото и видео";
+"album.change" = "Изменить";
+"album.select" = "Выбрать";
+"album.select-hint" = "Выберите фото и видео";
+"album.selected" = "Выбрано: %@";
+"album.show-on-tv" = "Показать на ТВ";
+"album.video-on-tv" = "Видео на телевизоре";
+"album.photo-on-tv" = "Фото на телевизоре";
+
+/* Gallery/TVs.swift */
+"link.stopped" = "Трансляция остановлена";
+"link.port-busy" = "Повтор экрана недоступен: порт %@ занят другим приложением";
+"link.choose-tv" = "Выберите телевизор";
+"link.ended-already" = "Трансляция уже закончилась: код никуда не ушёл. Начните повтор экрана снова.";
+"link.simulator" = "Повтор экрана недоступен в симуляторе: нужен iPhone с iOS 27";
+"link.connecting" = "Подключаюсь к «%@»";
+"link.allow-on" = "Разрешите подключение на «%@»";
+"link.type-code" = "Введите код с экрана «%@»";
+"link.press-allow" = "Нажмите «Разрешить» на «%@»";
+"link.showing" = "Показываю на «%@»: %@";
+"link.sealed" = ", зашифровано";
+"link.plain" = ", без шифрования";
+
+/* Gallery/MainView.swift */
+"gallery.albums" = "Альбомы";
+"gallery.recent" = "Недавние";
+"gallery.library" = "Фото и видео";
+"gallery.this-device" = "Это устройство";
+"gallery.choose-section" = "Выберите раздел";
+"gallery.access-hint" = "Покажите их на телевизоре в исходном качестве: 4K-видео — в 4K, снимок 48 Мп — в разрешении экрана.";
+"gallery.open-access" = "Открыть доступ";
+"gallery.no-access" = "Нет доступа к фото";
+"gallery.allow-in-settings" = "Разрешите Лучу доступ к фото в Настройках: ко всем или только к выбранным.";
+"gallery.open-settings" = "Открыть Настройки";
+"gallery.tab" = "Галерея";
+"gallery.section-show" = "Показ";
+
+/* Broadcast/SampleHandler.swift */
+"ext.open-luch" = "Откройте Луч, выберите телевизор и начните трансляцию оттуда";
+"ext.not-home-network" = "Адрес «%@» (%@) не из домашней сети: экран туда не отправляется";
+"ext.pairings-forgotten" = "сопряжения трансляции забыты";
+"ext.turned" = "повернуто: %@×%@";
+"ext.connecting" = "подключаюсь к «%@»";
+"ext.tv" = "телевизор";
+"ext.allow-on" = "разрешите подключение на «%@»";
+"ext.type-code" = "введите в Луче код с экрана «%@»";
+"ext.press-allow" = "нажмите «Разрешить» на «%@»";
+"ext.showing-on" = "показываю на %@";
+"ext.plain-old" = ", без шифрования (старый Луч на телевизоре)";
+"ext.encode-error" = "ошибка кодирования %@";
+"ext.encoder-recreate-failed" = "не удалось пересоздать кодировщик";
+"ext.stopped" = "остановлено";
+"ext.start" = "старт: %@ %@";
+"ext.sealed" = ", зашифровано";

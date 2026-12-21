@@ -51,10 +51,10 @@ struct MainView: View {
 
     private var tabs: some View {
         TabView(selection: $tab) {
-            Tab(tr("Телевизоры", uk: "Телевізори"), systemImage: "tv", value: "tvs") {
+            Tab(tr("tvs.title"), systemImage: "tv", value: "tvs") {
                 NavigationStack { TVsView(tvs: model.tvs, remote: model.remote) }
             }
-            Tab("Галерея", systemImage: "photo.on.rectangle", value: "gallery") {
+            Tab(tr("gallery.tab"), systemImage: "photo.on.rectangle", value: "gallery") {
                 NavigationStack {
                     GalleryGate(library: model.library) {
                         AlbumGrid(album: recents, library: model.library, remote: model.remote, tvs: model.tvs)
@@ -63,17 +63,17 @@ struct MainView: View {
                                     NavigationLink {
                                         AlbumsList(library: model.library, remote: model.remote, tvs: model.tvs)
                                     } label: {
-                                        Label(tr("Альбомы", uk: "Альбоми"), systemImage: "rectangle.stack")
+                                        Label(tr("gallery.albums"), systemImage: "rectangle.stack")
                                     }
                                 }
                             }
                     }
                 }
             }
-            Tab(tr("Приём", uk: "Приймання"), systemImage: "wifi", value: "receive") {
+            Tab(tr("home.receive-tab"), systemImage: "wifi", value: "receive") {
                 HomeView(viewer: viewer, pageIndex: .constant(0), onSettings: { tab = "settings" }, receiveOnly: true)
             }
-            Tab(tr("Настройки", uk: "Налаштування"), systemImage: "gearshape", value: "settings") {
+            Tab(tr("settings.title"), systemImage: "gearshape", value: "settings") {
                 SettingsView(inTab: true, tvs: model.tvs)
             }
         }
@@ -82,7 +82,7 @@ struct MainView: View {
 
     private var recents: Album {
         model.library.albums.first { $0.id == Album.recentsID }
-            ?? Album(id: Album.recentsID, title: tr("Недавние", uk: "Нещодавні"), symbol: "photo.on.rectangle", collection: nil,
+            ?? Album(id: Album.recentsID, title: tr("gallery.recent"), symbol: "photo.on.rectangle", collection: nil,
                      count: 0)
     }
 
@@ -91,10 +91,10 @@ struct MainView: View {
     private var split: some View {
         NavigationSplitView(columnVisibility: splitVisibility) {
             List(selection: $sidebar) {
-                Section("Показ") {
-                    Label(tr("Телевизоры", uk: "Телевізори"), systemImage: "tv").tag("tvs")
+                Section(tr("gallery.section-show")) {
+                    Label(tr("tvs.title"), systemImage: "tv").tag("tvs")
                 }
-                Section("Галерея") {
+                Section(tr("gallery.tab")) {
                     if model.library.canRead {
                         ForEach(model.library.albums) { a in
                             Label {
@@ -109,12 +109,12 @@ struct MainView: View {
                             .tag("album:" + a.id)
                         }
                     } else {
-                        Label(tr("Фото и видео", uk: "Фото та відео"), systemImage: "photo.on.rectangle").tag("album:recents")
+                        Label(tr("gallery.library"), systemImage: "photo.on.rectangle").tag("album:recents")
                     }
                 }
-                Section(tr("Это устройство", uk: "Цей пристрій")) {
-                    Label(tr("Приём", uk: "Приймання"), systemImage: "wifi").tag("receive")
-                    Label(tr("Настройки", uk: "Налаштування"), systemImage: "gearshape").tag("settings")
+                Section(tr("gallery.this-device")) {
+                    Label(tr("home.receive-tab"), systemImage: "wifi").tag("receive")
+                    Label(tr("settings.title"), systemImage: "gearshape").tag("settings")
                 }
             }
             .navigationTitle("Luch")
@@ -155,7 +155,7 @@ struct MainView: View {
                     .id(id)
             }
         default:
-            ContentUnavailableView(tr("Выберите раздел", uk: "Виберіть розділ"), systemImage: "sidebar.left")
+            ContentUnavailableView(tr("gallery.choose-section"), systemImage: "sidebar.left")
         }
     }
 }
@@ -171,22 +171,20 @@ struct GalleryGate<Content: View>: View {
                 content()
             } else if library.status == .notDetermined {
                 ContentUnavailableView {
-                    Label(tr("Фото и видео", uk: "Фото та відео"), systemImage: "photo.on.rectangle")
+                    Label(tr("gallery.library"), systemImage: "photo.on.rectangle")
                 } description: {
-                    Text(tr("Покажите их на телевизоре в исходном качестве: 4K-видео — в 4K, снимок 48 Мп — в разрешении экрана.",
-                            uk: "Покажіть їх на телевізорі в оригінальній якості: відео 4K — у 4K, знімок 48 Мп — у роздільності екрана."))
+                    Text(tr("gallery.access-hint"))
                 } actions: {
-                    Button(tr("Открыть доступ", uk: "Дозволити доступ")) { Task { await library.requestAccess() } }
+                    Button(tr("gallery.open-access")) { Task { await library.requestAccess() } }
                         .buttonStyle(.borderedProminent)
                 }
             } else {
                 ContentUnavailableView {
-                    Label(tr("Нет доступа к фото", uk: "Немає доступу до фото"), systemImage: "lock")
+                    Label(tr("gallery.no-access"), systemImage: "lock")
                 } description: {
-                    Text(tr("Разрешите Лучу доступ к фото в Настройках: ко всем или только к выбранным.",
-                            uk: "Дозвольте Luch доступ до фото в Параметрах: до всіх або лише до вибраних."))
+                    Text(tr("gallery.allow-in-settings"))
                 } actions: {
-                    Button(tr("Открыть Настройки", uk: "Відкрити Параметри")) {
+                    Button(tr("gallery.open-settings")) {
                         if let u = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(u) }
                     }
                     .buttonStyle(.borderedProminent)
@@ -218,6 +216,6 @@ struct AlbumsList: View {
         }
         .scrollContentBackground(.hidden)
         .background(LuchStyle.background)
-        .navigationTitle(tr("Альбомы", uk: "Альбоми"))
+        .navigationTitle(tr("gallery.albums"))
     }
 }

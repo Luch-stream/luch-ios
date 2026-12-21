@@ -110,7 +110,7 @@ struct LiveBadge: View {
         .background(.white.opacity(0.12), in: Capsule())
         .fixedSize()
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(tr("Прямая трансляция", uk: "Пряма трансляція"))
+        .accessibilityLabel(tr("design.live"))
     }
 }
 
@@ -120,7 +120,7 @@ enum StatsFormat {
     }
 
     static func latency(_ value: Double) -> String {
-        value > 0 ? "\(Int(value.rounded())) мс" : "— мс"
+        value > 0 ? tr("design.ms", Int(value.rounded())) : tr("design.ms-none")
     }
 }
 
@@ -162,7 +162,7 @@ struct SettingsIconButton: View {
                 .contentShape(Circle())
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(tr("Настройки", uk: "Налаштування"))
+        .accessibilityLabel(tr("settings.title"))
     }
 }
 

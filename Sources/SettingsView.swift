@@ -30,7 +30,7 @@ struct SettingsView: View {
                     if !inTab {
                     HStack {
                         Spacer()
-                        PrimaryActionButton(title: "Готово", systemImage: "checkmark") {
+                        PrimaryActionButton(title: tr("settings.done"), systemImage: "checkmark") {
                             dismiss()
                         }
                         Spacer()
@@ -40,7 +40,7 @@ struct SettingsView: View {
                     .padding(20)
                 }
             }
-            .navigationTitle(tr("Настройки", uk: "Налаштування"))
+            .navigationTitle(tr("settings.title"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbarBackground(LuchStyle.background, for: .navigationBar)
             .toolbarBackground(.visible, for: .navigationBar)
@@ -58,11 +58,11 @@ struct SettingsView: View {
 
     private var codecCard: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("КОДЕКИ")
+            Text(tr("settings.codecs"))
                 .font(.footnote.weight(.semibold))
                 .foregroundStyle(LuchStyle.secondaryText)
 
-            Picker(tr("Видео", uk: "Відео"), selection: $video) {
+            Picker(tr("settings.video"), selection: $video) {
                 ForEach(VideoPreference.available) { choice in
                     Text(choice.title).tag(choice)
                 }
@@ -70,7 +70,7 @@ struct SettingsView: View {
             .pickerStyle(.segmented)
             .onChange(of: video) { _, new in CodecSettings.video = new }
 
-            Picker("Звук", selection: $audio) {
+            Picker(tr("settings.audio"), selection: $audio) {
                 ForEach(AudioPreference.allCases) { choice in
                     Text(choice.title).tag(choice)
                 }
@@ -78,7 +78,7 @@ struct SettingsView: View {
             .pickerStyle(.segmented)
             .onChange(of: audio) { _, new in CodecSettings.audio = new }
 
-            Picker(tr("Делитель потока", uk: "Дільник потоку"), selection: $divisor) {
+            Picker(tr("settings.frame-divider"), selection: $divisor) {
                 Text("auto").tag(0)
                 Text("1").tag(1)
                 Text("1/2").tag(2)
@@ -90,12 +90,10 @@ struct SettingsView: View {
                 tvs?.refreshBroadcastTarget()
             }
 
-            Text(tr("Auto — порядок, который даёт железо. Выбор уходит приёмнику в welcome и меняет предпочтение отправителя.",
-                    uk: "Auto — порядок, який задає залізо пристрою. Вибір передається приймачу у welcome і змінює пріоритет відправника."))
+            Text(tr("settings.codec-auto-hint"))
                 .font(.caption)
                 .foregroundStyle(LuchStyle.secondaryText)
-            Text(tr("Трансляция экрана: 1 — 60 кадров/с, 1/2 — 30, 1/4 — 15. auto: 60, при нехватке памяти 30, затем 15, и обратно, когда память освободится.",
-                    uk: "Трансляція екрана: 1 — 60 кадрів/с, 1/2 — 30, 1/4 — 15. auto: 60, при нестачі пам'яті 30, потім 15, і назад, коли пам'ять звільниться."))
+            Text(tr("settings.frame-divider-hint"))
                 .font(.caption)
                 .foregroundStyle(LuchStyle.secondaryText)
         }
@@ -105,13 +103,10 @@ struct SettingsView: View {
 
     private var galleryCard: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Toggle(tr("Видео на ТВ, когда Луч в фоне", uk: "Відео на ТБ, коли Luch у фоні"), isOn: $keepsVideo)
+            Toggle(tr("settings.background-video"), isOn: $keepsVideo)
                 .onChange(of: keepsVideo) { _, new in BackgroundKeeper.keepsVideo = new }
                 .font(.subheadline)
-            Text(tr("Телевизор берёт видео с телефона всё время, пока его показывает. Чтобы iOS не остановила Луч, когда вы "
-                    + "переключаетесь на другое приложение или блокируете экран, Луч держит беззвучный звуковой сеанс.",
-                    uk: "Телевізор бере відео з телефона весь час, поки його показує. Щоб iOS не зупинила Luch, коли ви "
-                    + "переходите в інший застосунок або блокуєте екран, Luch тримає беззвучний аудіосеанс."))
+            Text(tr("settings.background-video-hint"))
                 .font(.caption)
                 .foregroundStyle(LuchStyle.secondaryText)
         }
@@ -126,26 +121,20 @@ struct SettingsView: View {
             Button(role: .destructive) {
                 confirmForget = true
             } label: {
-                Label(tr("Забыть телевизоры", uk: "Забути телевізори"), systemImage: "lock.open")
+                Label(tr("settings.forget-tvs"), systemImage: "lock.open")
             }
             .font(.subheadline)
-            .confirmationDialog(tr("Забыть все сопряжённые телевизоры?", uk: "Забути всі сполучені телевізори?"),
+            .confirmationDialog(tr("settings.forget-tvs-ask"),
                                 isPresented: $confirmForget,
                                 titleVisibility: .visible) {
-                Button(tr("Забыть", uk: "Забути"), role: .destructive) {
+                Button(tr("settings.forget"), role: .destructive) {
                     tvs?.forgetPairings()
                     forgot = true
                 }
             }
             Text(forgot
-                ? tr("Забыто. Телевизор покажет новый код при следующем показе; повтор экрана забудет свои сопряжения, "
-                        + "когда начнётся.",
-                     uk: "Забуто. Під час наступного показу телевізор покаже новий код; дублювання екрана забуде свої "
-                        + "сполучення, коли почнеться.")
-                : tr("Нужно, если Луч на телевизоре переустановили или сбросили и телефон больше к нему не подключается. "
-                        + "Каждый телевизор попросит код снова.",
-                     uk: "Потрібно, якщо Luch на телевізорі перевстановили або скинули і телефон більше не підключається "
-                        + "до нього. Кожен телевізор знову попросить код."))
+                ? tr("settings.forgotten")
+                : tr("settings.forget-tvs-hint"))
                 .font(.caption)
                 .foregroundStyle(LuchStyle.secondaryText)
         }
@@ -156,11 +145,11 @@ struct SettingsView: View {
 
     private var infoCard: some View {
         VStack(spacing: 0) {
-            row(tr("Устройство", uk: "Пристрій"), value: UIDevice.current.name)
+            row(tr("settings.device"), value: UIDevice.current.name)
             Rectangle()
                 .fill(LuchStyle.separator)
                 .frame(height: 0.5)
-            row(tr("Версия", uk: "Версія"), value: version)
+            row(tr("settings.version"), value: version)
         }
         .padding(.horizontal, 16)
         .glassSurface(cornerRadius: 20)
@@ -168,14 +157,10 @@ struct SettingsView: View {
 
     private var hintCard: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text(tr("Как начать", uk: "Як почати"))
+            Text(tr("settings.how-to-start"))
                 .font(.footnote.weight(.semibold))
                 .foregroundStyle(LuchStyle.secondaryText)
-            Text(tr(
-                "Откройте Луч на компьютере и выберите это устройство — картинка появится здесь. "
-                    + "Компьютер и приёмник должны быть в одной сети.",
-                uk: "Відкрийте Luch на комп’ютері та виберіть цей пристрій — картинка з’явиться тут. "
-                    + "Комп’ютер і приймач мають бути в одній мережі."))
+            Text(tr("settings.how-to-start-hint"))
             .font(.footnote)
             .foregroundStyle(LuchStyle.secondaryText)
             .fixedSize(horizontal: false, vertical: true)

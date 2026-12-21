@@ -102,7 +102,7 @@ final class WebBrowsers {
         let clients = server.handle(["cmd": "web_clients"])["clients"] as? [[String: Any]] ?? []
         let newAllowed = clients.compactMap { row -> WebBrowser? in
             guard row["waiting"] as? Bool != true, let id = row["id"] as? String else { return nil }
-            return WebBrowser(id: id, name: row["name"] as? String ?? tr("Браузер", uk: "Браузер"),
+            return WebBrowser(id: id, name: row["name"] as? String ?? tr("web.browser"),
                               address: row["address"] as? String ?? "")
         }
         if allowed != newAllowed { allowed = newAllowed }

@@ -62,7 +62,7 @@ struct WebCodeCard: View {
                 Image(systemName: "globe")
                     .font(.system(size: 44))
                     .foregroundStyle(LuchStyle.accent)
-                Text(tr("Пустить браузер на телевизоре?", uk: "Дозволити браузер на телевізорі?"))
+                Text(tr("webask.title"))
                     .font(.headline)
                     .multilineTextAlignment(.center)
                 if let q = web.question {
@@ -71,18 +71,17 @@ struct WebCodeCard: View {
                         .foregroundStyle(LuchStyle.secondaryText)
                     Text(q.code)
                         .font(.system(size: 46, weight: .semibold, design: .monospaced))
-                        .accessibilityLabel(tr("Код \(q.code)", uk: "Код \(q.code)"))
-                    Text(tr("Разрешите, только если на телевизоре показан тот же код. В браузере вводить ничего не нужно.",
-                            uk: "Дозвольте, лише якщо на телевізорі показано той самий код. У браузері вводити нічого не потрібно."))
+                        .accessibilityLabel(tr("webask.code", q.code))
+                    Text(tr("webask.hint"))
                         .font(.footnote)
                         .foregroundStyle(LuchStyle.secondaryText)
                         .multilineTextAlignment(.center)
                     HStack(spacing: 16) {
-                        Button(tr("Запретить", uk: "Заборонити"), role: .cancel) {
+                        Button(tr("webask.deny"), role: .cancel) {
                             web.answer(q.id, allow: false)
                         }
                         .buttonStyle(.bordered)
-                        Button(tr("Разрешить", uk: "Дозволити")) {
+                        Button(tr("pair.allow")) {
                             web.answer(q.id, allow: true)
                         }
                         .buttonStyle(.borderedProminent)

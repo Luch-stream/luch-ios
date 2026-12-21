@@ -50,10 +50,11 @@ struct ZoomablePhoto: View {
                 guard start == nil, let v = tvView, v.index == index else { return }
                 withAnimation(.easeOut(duration: 0.25)) { set(v, tell: false) }
             }
-            .accessibilityLabel(tr("Фото на телевизоре, увеличение \(String(format: "%.1f", view.zoom))",
-                                    uk: "Фото на телевізорі, збільшення \(String(format: "%.1f", view.zoom))"))
-            .accessibilityAction(named: tr("Увеличить", uk: "Збільшити")) { set(PhotoView(index: index, zoom: view.zoom * 2, cx: view.cx, cy: view.cy)) }
-            .accessibilityAction(named: tr("Уменьшить", uk: "Зменшити")) { set(.fitted(index)) }
+            .accessibilityLabel(tr("photo.zoom-label", String(format: "%.1f", view.zoom)))
+            .accessibilityAction(named: tr("photo.zoom-in")) {
+                set(PhotoView(index: index, zoom: view.zoom * 2, cx: view.cx, cy: view.cy))
+            }
+            .accessibilityAction(named: tr("photo.zoom-out")) { set(.fitted(index)) }
     }
 
     /// The photo's point (as fractions) under `p`, a point of the page, at `v`.

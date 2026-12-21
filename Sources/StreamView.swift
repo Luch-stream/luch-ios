@@ -41,7 +41,7 @@ struct StreamView: View {
                         // A tap switches control; held, the menu has "⌘ как Ctrl" for a Mac keyboard.
                         if viewer.control != .unavailable {
                             Menu {
-                                Toggle(tr("⌘ как Ctrl", uk: "⌘ як Ctrl"), isOn: Binding(
+                                Toggle(tr("stream.cmd-as-ctrl"), isOn: Binding(
                                     get: { viewer.commandAsControl }, set: { viewer.commandAsControl = $0 }))
                             } label: {
                                 Image(systemName: viewer.controlOn ? "hand.point.up.left.fill" : "hand.point.up.left")
@@ -50,8 +50,8 @@ struct StreamView: View {
                                 viewer.controlOn.toggle()
                             }
                             .accessibilityLabel(viewer.controlOn
-                                ? tr("Перестать управлять", uk: "Припинити керування")
-                                : tr("Управлять отправителем", uk: "Керувати відправником"))
+                                ? tr("stream.stop-control")
+                                : tr("stream.control-sender"))
                         }
 
                         Button {
@@ -60,7 +60,7 @@ struct StreamView: View {
                             Image(systemName: "arrow.clockwise")
                                 .frame(width: 24, height: 24)
                         }
-                        .accessibilityLabel(tr("Запросить ключевой кадр", uk: "Запитати ключовий кадр"))
+                        .accessibilityLabel(tr("stream.ask-keyframe"))
 
                         Button {
                             settingsPresented = true
@@ -68,7 +68,7 @@ struct StreamView: View {
                             Image(systemName: "gearshape")
                                 .frame(width: 24, height: 24)
                         }
-                        .accessibilityLabel(tr("Настройки", uk: "Налаштування"))
+                        .accessibilityLabel(tr("settings.title"))
 
                         Button {
                             viewer.disconnect()
@@ -76,7 +76,7 @@ struct StreamView: View {
                             Image(systemName: "arrow.right.square")
                                 .frame(width: 24, height: 24)
                         }
-                        .accessibilityLabel(tr("Отключиться", uk: "Від’єднатися"))
+                        .accessibilityLabel(tr("stream.disconnect"))
                     }
                 }
                 .sheet(isPresented: $settingsPresented) { SettingsView() }
@@ -129,7 +129,7 @@ private struct SideRailLayout: View {
                     Text("fps")
                         .font(.caption2)
                         .foregroundStyle(LuchStyle.secondaryText)
-                    Text(String(format: "%.0f мс", viewer.latencyMs))
+                    Text(tr("design.ms", String(format: "%.0f", viewer.latencyMs)))
                         .font(.caption.monospacedDigit())
                         .foregroundStyle(LuchStyle.accent)
                 }
@@ -139,15 +139,15 @@ private struct SideRailLayout: View {
                     .frame(width: 32, height: 0.5)
 
                 VStack(spacing: 10) {
-                    railButton("arrow.clockwise", tr("Запросить ключевой кадр", uk: "Запитати ключовий кадр")) {
+                    railButton("arrow.clockwise", tr("stream.ask-keyframe")) {
                         viewer.requestKeyframe()
                     }
-                    railButton("gearshape", tr("Настройки", uk: "Налаштування")) { settingsPresented = true }
+                    railButton("gearshape", tr("settings.title")) { settingsPresented = true }
                 }
 
                 Spacer(minLength: 0)
 
-                railButton("rectangle.portrait.and.arrow.right", tr("Отключиться", uk: "Від’єднатися")) {
+                railButton("rectangle.portrait.and.arrow.right", tr("stream.disconnect")) {
                     viewer.disconnect()
                 }
             }
@@ -348,10 +348,10 @@ private struct DuoStreamLayout: View {
 
             // A side panel reads top to bottom: its actions stack, they never sit side by side.
             VStack(spacing: 12) {
-                BarIconButton(systemImage: "arrow.clockwise", label: tr("Запросить ключевой кадр", uk: "Запитати ключовий кадр")) {
+                BarIconButton(systemImage: "arrow.clockwise", label: tr("stream.ask-keyframe")) {
                     requestKeyframe()
                 }
-                BarIconButton(systemImage: "gearshape", label: tr("Настройки", uk: "Налаштування")) {
+                BarIconButton(systemImage: "gearshape", label: tr("settings.title")) {
                     settingsPresented = true
                 }
             }
@@ -366,7 +366,7 @@ private struct DuoStreamLayout: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .glassSurface(cornerRadius: 0, tint: LuchStyle.panel)
         .accessibilityElement(children: .contain)
-        .accessibilityLabel(tr("Управление трансляцией", uk: "Керування трансляцією"))
+        .accessibilityLabel(tr("stream.controls"))
     }
 
     // MARK: folded inner display
@@ -429,10 +429,10 @@ private struct DuoStreamLayout: View {
             }
 
             VStack(spacing: 8) {
-                PanelActionButton(title: tr("Ключевой кадр", uk: "Ключовий кадр"), systemImage: "arrow.clockwise") {
+                PanelActionButton(title: tr("stream.keyframe"), systemImage: "arrow.clockwise") {
                     requestKeyframe()
                 }
-                PanelActionButton(title: tr("Настройки", uk: "Налаштування"), systemImage: "gearshape") {
+                PanelActionButton(title: tr("settings.title"), systemImage: "gearshape") {
                     settingsPresented = true
                 }
             }
@@ -451,10 +451,10 @@ private struct DuoStreamLayout: View {
 
             // A vertical card reads top to bottom, so its two actions stack instead of sharing a row.
             VStack(spacing: 8) {
-                BarIconButton(systemImage: "arrow.clockwise", label: tr("Запросить ключевой кадр", uk: "Запитати ключовий кадр")) {
+                BarIconButton(systemImage: "arrow.clockwise", label: tr("stream.ask-keyframe")) {
                     requestKeyframe()
                 }
-                BarIconButton(systemImage: "gearshape", label: tr("Настройки", uk: "Налаштування")) {
+                BarIconButton(systemImage: "gearshape", label: tr("settings.title")) {
                     settingsPresented = true
                 }
             }
@@ -500,10 +500,10 @@ private struct DuoStreamLayout: View {
 
     private var actions: some View {
         HStack(spacing: 8) {
-            BarIconButton(systemImage: "arrow.clockwise", label: tr("Запросить ключевой кадр", uk: "Запитати ключовий кадр")) {
+            BarIconButton(systemImage: "arrow.clockwise", label: tr("stream.ask-keyframe")) {
                 requestKeyframe()
             }
-            BarIconButton(systemImage: "gearshape", label: tr("Настройки", uk: "Налаштування")) {
+            BarIconButton(systemImage: "gearshape", label: tr("settings.title")) {
                 settingsPresented = true
             }
         }
@@ -532,7 +532,7 @@ private struct DuoStreamLayout: View {
                     .strokeBorder(.white.opacity(0.10), lineWidth: 0.5)
             }
             .accessibilityElement()
-            .accessibilityLabel(tr("Трансляция экрана", uk: "Трансляція екрана"))
+            .accessibilityLabel(tr("stream.screen-broadcast"))
             .accessibilityAddTraits(.isImage)
     }
 
@@ -606,7 +606,7 @@ private struct OverlayStreamLayout: View {
             video
                 .onTapGesture { toggleControls() }
                 .accessibilityElement()
-                .accessibilityLabel(tr("Трансляция экрана", uk: "Трансляція екрана"))
+                .accessibilityLabel(tr("stream.screen-broadcast"))
                 .accessibilityAddTraits(.isImage)
                 .accessibilityAction { setControls(visible: true) }
 
@@ -657,10 +657,10 @@ private struct OverlayStreamLayout: View {
                 }
                 StatsLine(fps: viewer.fps, latency: viewer.latencyMs)
                 Spacer(minLength: 6)
-                BarIconButton(systemImage: "arrow.clockwise", label: tr("Запросить ключевой кадр", uk: "Запитати ключовий кадр")) {
+                BarIconButton(systemImage: "arrow.clockwise", label: tr("stream.ask-keyframe")) {
                     requestKeyframe()
                 }
-                BarIconButton(systemImage: "gearshape", label: tr("Настройки", uk: "Налаштування")) {
+                BarIconButton(systemImage: "gearshape", label: tr("settings.title")) {
                     settingsPresented = true
                 }
                 InlineDisconnectButton(compact: true) { viewer.disconnect() }
@@ -766,9 +766,9 @@ private struct StreamTopBar: View {
 
     private var actions: some View {
         HStack(spacing: 8) {
-            BarIconButton(systemImage: "arrow.clockwise", label: tr("Запросить ключевой кадр", uk: "Запитати ключовий кадр"),
+            BarIconButton(systemImage: "arrow.clockwise", label: tr("stream.ask-keyframe"),
                           action: onKeyframe)
-            BarIconButton(systemImage: "gearshape", label: tr("Настройки", uk: "Налаштування"), action: onSettings)
+            BarIconButton(systemImage: "gearshape", label: tr("settings.title"), action: onSettings)
         }
         .fixedSize()
     }
@@ -804,7 +804,7 @@ private struct GlassDisconnectButton: View {
                 disconnectLabel
             }
             .buttonStyle(.glass)
-            .accessibilityHint(tr("Завершить просмотр и вернуться к ожиданию", uk: "Завершити перегляд і повернутися до очікування"))
+            .accessibilityHint(tr("stream.end-viewing"))
         } else {
             Button(action: action) {
                 disconnectLabel
@@ -813,17 +813,17 @@ private struct GlassDisconnectButton: View {
             }
             .buttonStyle(.plain)
             .glassSurface(cornerRadius: 22, tint: LuchStyle.panel)
-            .accessibilityHint(tr("Завершить просмотр и вернуться к ожиданию", uk: "Завершити перегляд і повернутися до очікування"))
+            .accessibilityHint(tr("stream.end-viewing"))
         }
     }
 
     private var disconnectLabel: some View {
         ViewThatFits(in: .horizontal) {
-            Label(tr("Отключиться", uk: "Від’єднатися"), systemImage: "rectangle.portrait.and.arrow.right")
+            Label(tr("stream.disconnect"), systemImage: "rectangle.portrait.and.arrow.right")
                 .lineLimit(1)
                 .fixedSize()
             Image(systemName: "rectangle.portrait.and.arrow.right")
-                .accessibilityLabel(tr("Отключиться", uk: "Від’єднатися"))
+                .accessibilityLabel(tr("stream.disconnect"))
         }
         .font(.subheadline.weight(.semibold))
     }
@@ -846,11 +846,11 @@ private struct InlineDisconnectButton: View {
                     .contentShape(Circle())
             } else {
                 ViewThatFits(in: .horizontal) {
-                    Label(tr("Отключиться", uk: "Від’єднатися"), systemImage: "rectangle.portrait.and.arrow.right")
+                    Label(tr("stream.disconnect"), systemImage: "rectangle.portrait.and.arrow.right")
                         .lineLimit(1)
                         .fixedSize()
                     Image(systemName: "rectangle.portrait.and.arrow.right")
-                        .accessibilityLabel(tr("Отключиться", uk: "Від’єднатися"))
+                        .accessibilityLabel(tr("stream.disconnect"))
                 }
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(.white)
@@ -861,8 +861,8 @@ private struct InlineDisconnectButton: View {
             }
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(tr("Отключиться", uk: "Від’єднатися"))
-        .accessibilityHint(tr("Завершить просмотр и вернуться к ожиданию", uk: "Завершити перегляд і повернутися до очікування"))
+        .accessibilityLabel(tr("stream.disconnect"))
+        .accessibilityHint(tr("stream.end-viewing"))
     }
 }
 
