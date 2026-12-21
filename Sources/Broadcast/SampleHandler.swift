@@ -77,8 +77,7 @@ final class SampleHandler: RPBroadcastSampleHandler, @unchecked Sendable {
         case let .connected(l):
             line = l
         case .noApp, .garbled:
-            finish(tr("Откройте Луч, выберите телевизор и начните трансляцию оттуда",
-                      uk: "Відкрийте Luch, виберіть телевізор і почніть трансляцію звідти"))
+            finish(tr("ext.open-luch"))
             return
         }
         // The phone's own web receiver is a loopback receiver: the TV only opens the page the phone serves.
@@ -86,8 +85,7 @@ final class SampleHandler: RPBroadcastSampleHandler, @unchecked Sendable {
         guard BroadcastLink.isLocal(line.target.host, loopback: Self.loopbackAllowed || ownWeb) else {
             line.close()
             let (name, host) = (line.target.name, line.target.host)
-            finish(tr("Адрес «\(name)» (\(host)) не из домашней сети: экран туда не отправляется",
-                      uk: "Адреса «\(name)» (\(host)) не з домашньої мережі: екран туди не надсилається"))
+            finish(tr("ext.not-home-network", name, host))
             return
         }
         // Settings → Forget TVs in the app: this extension's own pins, before it connects anywhere.
@@ -101,8 +99,8 @@ final class SampleHandler: RPBroadcastSampleHandler, @unchecked Sendable {
             self.streamFPS = fps
         }
         sourceAdvertiser.start(name: Self.deviceName, id: senderIdentity().id)
-        if !line.forget.isEmpty { report(tr("сопряжения трансляции забыты", uk: "сполучення трансляції забуто")) }
-        report("старт: \(line.target.name) \(line.target.host)")
+        if !line.forget.isEmpty { report(tr("ext.pairings-forgotten")) }
+        report(tr("ext.start", line.target.name, line.target.host))
     }
 
     /// A test receiver on this Mac (GalleryDebug.fakeTV) is on loopback: let through on the simulator's debug build
@@ -142,7 +140,7 @@ final class SampleHandler: RPBroadcastSampleHandler, @unchecked Sendable {
             }
         }
         sender.onResized = { [weak self] width, height in
-            self?.report(tr("повернуто: \(width)×\(height)", uk: "повернуто: \(width)×\(height)"))
+            self?.report(tr("ext.turned", width, height))
         }
         pcm.onFrame = { [weak self, weak sender] frame, floats, pts in
             guard let self, let sender else { return }
@@ -158,13 +156,13 @@ final class SampleHandler: RPBroadcastSampleHandler, @unchecked Sendable {
             self.natural = (naturalWidth, naturalHeight)
             self.encoderShape = shape
         }
-        report(tr("подключаюсь к «\(target.name)»", uk: "підключаюся до «\(target.name)»"))
+        report(tr("ext.connecting", target.name))
         sender.start()
     }
 
     private func changed(_ state: ScreenSendState) {
         let (line, sender) = lock.withLock { (self.line, self.sender) }
-        let tv = line?.target.name ?? tr("телевизор", uk: "телевізор")
+        let tv = line?.target.name ?? tr("ext.tv")
         switch state {
         case .connecting:
             break
@@ -172,13 +170,13 @@ final class SampleHandler: RPBroadcastSampleHandler, @unchecked Sendable {
             lock.withLock { pairingShown = true }
             line?.send(.pairing(step: step, name: tv, reason: nil))
             report(step == "allow"
-                ? tr("разрешите подключение на «\(tv)»", uk: "дозвольте підключення на «\(tv)»")
-                : tr("введите в Луче код с экрана «\(tv)»", uk: "введіть у Luch код з екрана «\(tv)»"))
+                ? tr("ext.allow-on", tv)
+                : tr("ext.type-code", tv))
         case .waitingForAllow:
             // The card in the app says so too: the person is looking at the phone, not at the status line.
             lock.withLock { pairingShown = true }
             line?.send(.pairing(step: "allow", name: tv, reason: nil))
-            report(tr("нажмите «Разрешить» на «\(tv)»", uk: "натисніть «Дозволити» на «\(tv)»"))
+            report(tr("ext.press-allow", tv))
         case let .streaming(codec, sealed):
             guard let sender else { return }
             let shown = lock.withLock { () -> Bool in
@@ -196,8 +194,7 @@ final class SampleHandler: RPBroadcastSampleHandler, @unchecked Sendable {
             guard let encoder = makeEncoder(width: size.width, height: size.height, codec: agreed, sender: sender)
             else {
                 let name = codec == "video/avc" ? "H.264" : "HEVC"
-                let words = tr("Не удалось запустить кодирование \(name) на этом устройстве",
-                               uk: "Не вдалося запустити кодування \(name) на цьому пристрої")
+                let words = tr("mirror.encoder-failed", name)
                 tellAppEnded(words)
                 finish(words)
                 Task { await sender.stop() }
@@ -205,12 +202,12 @@ final class SampleHandler: RPBroadcastSampleHandler, @unchecked Sendable {
             }
             lock.withLock { self.encoder = encoder }
             let picture = "«\(tv)»: \(size.width)×\(size.height) \(codec == "video/avc" ? "H.264" : "HEVC")"
-            report(tr("показываю на \(picture)", uk: "показую на \(picture)")
-                + (sealed ? ", зашифровано"
-                    : tr(", без шифрования (старый Луч на телевизоре)", uk: ", без шифрування (старий Luch на телевізорі)")))
+            report(tr("ext.showing-on", picture)
+                + (sealed ? tr("ext.sealed")
+                    : tr("ext.plain-old")))
         case let .ended(words):
             tellAppEnded(words)
-            finish(words ?? tr("Трансляция остановлена", uk: "Трансляцію зупинено"))
+            finish(words ?? tr("link.stopped"))
         }
     }
 
@@ -225,10 +222,10 @@ final class SampleHandler: RPBroadcastSampleHandler, @unchecked Sendable {
             sender?.sendVideo(frame, ptsUS: pts, keyframe: keyframe)
         }
         encoder.onFirstFrame = { [weak self] size in
-            self?.report(tr("первый кадр \(size) байт", uk: "перший кадр \(size) байт"))
+            self?.report(tr("mirror.first-frame", size))
         }
         encoder.onEncodeError = { [weak self] status in
-            self?.report(tr("ошибка кодирования \(status)", uk: "помилка кодування \(status)"))
+            self?.report(tr("ext.encode-error", status))
         }
         return encoder
     }
@@ -242,7 +239,7 @@ final class SampleHandler: RPBroadcastSampleHandler, @unchecked Sendable {
         guard first, let line else { return }
         if shown {
             line.send(.pairing(step: "failed", name: line.target.name,
-                               reason: words ?? tr("Трансляция остановлена", uk: "Трансляцію зупинено")))
+                               reason: words ?? tr("link.stopped")))
         }
         line.send(.ended(words))
     }
@@ -318,7 +315,7 @@ final class SampleHandler: RPBroadcastSampleHandler, @unchecked Sendable {
             let size = ScreenShape.wireSize(naturalWidth: natural.width, naturalHeight: natural.height, shape: shape)
             guard let fresh = makeEncoder(width: size.width, height: size.height, codec: encoder.codec, sender: sender)
             else {
-                report(tr("не удалось пересоздать кодировщик", uk: "не вдалося перестворити кодувальник"))
+                report(tr("ext.encoder-recreate-failed"))
                 return
             }
             lock.withLock {
@@ -383,7 +380,7 @@ final class SampleHandler: RPBroadcastSampleHandler, @unchecked Sendable {
     }
 
     override func broadcastFinished() {
-        report(tr("остановлено", uk: "зупинено"))
+        report(tr("ext.stopped"))
         sourceAdvertiser.stop()
         let (sender, encoder, line) = lock.withLock { () -> (ScreenSender?, ScreenEncoder?, AppLine?) in
             finishing = true

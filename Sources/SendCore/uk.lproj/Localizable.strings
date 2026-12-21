@@ -1,0 +1,228 @@
+/* Luch for iPhone and iPad: the words of the app and of the broadcast extension, in Ukrainian. The same keys as
+   ru.lproj/Localizable.strings, the source; a key missing here is shown in Russian. */
+
+/* SettingsView.swift */
+"settings.title" = "Налаштування";
+"settings.video" = "Відео";
+"settings.frame-divider" = "Дільник потоку";
+"settings.codec-auto-hint" = "Auto — порядок, який задає залізо пристрою. Вибір передається приймачу у welcome і змінює пріоритет відправника.";
+"settings.frame-divider-hint" = "Трансляція екрана: 1 — 60 кадрів/с, 1/2 — 30, 1/4 — 15. auto: 60, при нестачі пам'яті 30, потім 15, і назад, коли пам'ять звільниться.";
+"settings.background-video" = "Відео на ТБ, коли Luch у фоні";
+"settings.background-video-hint" = "Телевізор бере відео з телефона весь час, поки його показує. Щоб iOS не зупинила Luch, коли ви переходите в інший застосунок або блокуєте екран, Luch тримає беззвучний аудіосеанс.";
+"settings.forget-tvs" = "Забути телевізори";
+"settings.forget-tvs-ask" = "Забути всі сполучені телевізори?";
+"settings.forget" = "Забути";
+"settings.forgotten" = "Забуто. Під час наступного показу телевізор покаже новий код; дублювання екрана забуде свої сполучення, коли почнеться.";
+"settings.forget-tvs-hint" = "Потрібно, якщо Luch на телевізорі перевстановили або скинули і телефон більше не підключається до нього. Кожен телевізор знову попросить код.";
+"settings.device" = "Пристрій";
+"settings.version" = "Версія";
+"settings.how-to-start" = "Як почати";
+"settings.how-to-start-hint" = "Відкрийте Luch на комп’ютері та виберіть цей пристрій — картинка з’явиться тут. Комп’ютер і приймач мають бути в одній мережі.";
+
+/* PairPrompt.swift */
+"pair.deny" = "Відхилити";
+"pair.allow" = "Дозволити";
+"pair.wants-screen" = "%@ хоче показати свій екран";
+"pair.wants-plain" = "%@ хоче підключитися без шифрування";
+"pair.wants-link" = "%@ хоче сполучитися з цим пристроєм";
+"pair.wants-screen-instead" = "%@ хоче показати свій екран замість %@";
+"pair.type-code" = "Введіть цей код на відправнику. Після цього він підключатиметься з шифруванням і більше не питатиме.";
+"pair.old-luch" = "Це стара версія Luch, вона не вміє сполучатися: показане може побачити будь-хто в цій мережі.";
+"pair.allow-for-code" = "Дозвольте, і тут з’явиться код.";
+"pair.allow-ends-other" = "Дозвольте, і показ %@ закінчиться.";
+
+/* HomeView.swift */
+"home.receive-tab" = "Приймання";
+"home.receive" = "Приймати";
+"home.send" = "Надсилати";
+"home.senders-nearby" = "Відправники поруч";
+"home.receivers-nearby" = "Приймачі поруч";
+"home.ready" = "Готовий приймати";
+"home.seen-as" = "Телефон видно в мережі як «%@»";
+"home.where-to-show" = "Куди показувати";
+"home.showing-on" = "Показую на";
+"home.choose-receiver" = "Виберіть приймач нижче";
+"home.start-broadcast" = "Почати трансляцію";
+"home.none-found" = "Поки не знайдено";
+"home.open-luch-on-computer" = "Відкрийте Luch на комп’ютері в цій самій мережі";
+"home.receiver-same-network" = "Приймач має бути в цій самій мережі";
+"home.no-address" = "без адреси";
+
+/* DesignSystem.swift */
+"design.live" = "Пряма трансляція";
+
+/* StreamView.swift */
+"stream.cmd-as-ctrl" = "⌘ як Ctrl";
+"stream.stop-control" = "Припинити керування";
+"stream.control-sender" = "Керувати відправником";
+"stream.ask-keyframe" = "Запитати ключовий кадр";
+"stream.disconnect" = "Від’єднатися";
+"stream.controls" = "Керування трансляцією";
+"stream.keyframe" = "Ключовий кадр";
+"stream.screen-broadcast" = "Трансляція екрана";
+"stream.end-viewing" = "Завершити перегляд і повернутися до очікування";
+
+/* Viewer.swift */
+"viewer.the-sender" = "відправником";
+"viewer.sender" = "Відправник";
+"viewer.touch-to-control" = "Торкніться картинки, щоб керувати: %@";
+"viewer.awaiting-control" = "Чекаю дозволу на керування: %@…";
+"viewer.controlling" = "Керування: %@";
+"viewer.control-refused" = "%@ не дозволив керування";
+"viewer.control-taken" = "%@ забрав керування";
+"viewer.computer" = "Комп’ютер";
+
+/* ScreenMirror.swift */
+"mirror.choose-screen" = "Виберіть екран для дублювання";
+"mirror.encoder-failed" = "Не вдалося запустити кодування %@ на цьому пристрої";
+"mirror.first-frame" = "перший кадр %@ байт";
+
+/* ContentView.swift */
+"ended.title" = "Трансляцію завершено";
+"ended.waiting" = "Очікування відправника";
+"ended.search-again" = "Шукати знову";
+"ended.start-failed" = "Не вдалося запустити приймання";
+"ended.check-network" = "Перевірте підключення до мережі та спробуйте знову";
+"ended.try-again" = "Спробувати знову";
+
+/* Gallery/TVsView.swift */
+"tvs.searching" = "Шукаю телевізори в цій мережі…";
+"tvs.nearby" = "Поруч";
+"tvs.need-luch" = "Потрібен Luch на телевізорі, проєкторі або комп’ютері в тій самій мережі.";
+"tvs.copy-address" = "Скопіювати адресу";
+"tvs.need-wifi" = "Потрібна мережа Wi‑Fi, щоб у сторінки з’явилася адреса.";
+"tvs.tv-browser" = "Браузер на телевізорі";
+"tvs.tv-browser-hint" = "Відкрийте цю адресу в браузері на телевізорі та прийміть попередження про сертифікат. На сторінці натисніть «Дивитися» — з’явиться код, дозвольте його тут. Вводити код у браузері не потрібно. Потім виберіть «Браузер ТБ» у списку й натисніть «Дублювання екрана».";
+"tvs.stop-mirror" = "Зупинити дублювання";
+"tvs.mirror" = "Дублювання екрана";
+"tvs.show-remote" = "Пульт показу";
+"tvs.stop-show" = "Зупинити показ";
+"tvs.show-on" = "Показати на «%@»";
+"tvs.title" = "Телевізори";
+"tvs.press-record" = "Натисніть круглу кнопку запису, щоб почати трансляцію";
+"tvs.paired" = "Сполучено · %@";
+"tvs.none-found" = "Телевізорів не знайдено";
+"tvs.choose-tv" = "Вибрати ТБ";
+"tvs.chosen" = "Телевізор: %@";
+"tvs.choose-where" = "Куди показати";
+"tvs.allow-on" = "Дозвольте підключення на «%@»";
+"tvs.failed" = "Не вдалося";
+"tvs.type-code" = "Введіть код з екрана «%@»";
+"tvs.code-once" = "Код потрібен лише раз: далі телефон і телевізор впізнають одне одного та шифрують усе, що передається між ними.";
+"tvs.cancel" = "Скасувати";
+"tvs.not-chosen" = "не вибрано";
+
+/* Gallery/ZoomablePhoto.swift */
+"photo.zoom-label" = "Фото на телевізорі, збільшення %@";
+"photo.zoom-in" = "Збільшити";
+"photo.zoom-out" = "Зменшити";
+
+/* Gallery/GalleryRemote.swift */
+"remote.no-video" = "%@ не показує відео";
+"remote.no-photo" = "%@ не показує фото";
+
+/* Gallery/ControllerView.swift */
+"controller.collapse" = "Згорнути";
+"controller.tv" = "Телевізор";
+"controller.icloud" = "Завантаження з iCloud · %@%%";
+"controller.making-jpeg" = "Готую JPEG…";
+"controller.transcoding" = "Перекодування · %@%%";
+"controller.uploading" = "Передаю на ТБ · %@%%";
+"controller.connecting" = "Підключаю…";
+"controller.sending" = "Надсилаю…";
+"controller.showing" = "Показується";
+"controller.previous" = "Попереднє";
+"controller.position-of" = "%@ з %@";
+"controller.stop-slideshow" = "Зупинити слайд-шоу";
+"controller.every" = "Кожні";
+"controller.next" = "Наступне";
+"controller.position" = "Позиція";
+"controller.paused-on-tv" = "Пауза на телевізорі";
+"controller.loading" = "Завантаження…";
+"controller.play" = "Відтворити";
+"controller.forward-10" = "Вперед на 10 секунд";
+"controller.speed" = "Швидкість";
+"controller.speed-value" = "Швидкість %@";
+"controller.subtitles" = "Субтитри";
+"controller.subtitles-off" = "Вимкнено";
+"controller.audio-and-subtitles" = "Звукова доріжка та субтитри";
+
+/* Gallery/WebBrowsers.swift */
+"web.browser" = "Браузер";
+
+/* Gallery/AssetServer.swift */
+"asset.original-photo" = "Оригінал %@ · %@";
+"asset.photo-as-jpeg" = "%@ → JPEG · %@, телевізор не читає %@";
+"asset.receiver-no-video" = "Цей приймач не показує відео";
+"asset.original-video" = "Оригінал · %@";
+"asset.saved-edited" = "Збережено зі змінами · %@";
+"asset.transcoded" = "Перекодовано в %@";
+"asset.video-unavailable" = "Відео недоступне";
+"asset.no-video-track" = "У файлі немає відео";
+"asset.ten-bit" = " 10 біт";
+"asset.transcode-failed" = "Не вдалося перекодувати відео";
+"asset.photo-gone" = "Фото вже немає в медіатеці";
+"asset.photo-no-file" = "У фото немає файлу";
+"asset.photo-unavailable" = "Фото недоступне";
+"asset.photo-unreadable" = "Не вдалося прочитати фото";
+"asset.jpeg-failed" = "Не вдалося зробити JPEG";
+
+/* Gallery/WebAskWindow.swift */
+"webask.title" = "Дозволити браузер на телевізорі?";
+"webask.code" = "Код %@";
+"webask.hint" = "Дозвольте, лише якщо на телевізорі показано той самий код. У браузері вводити нічого не потрібно.";
+"webask.deny" = "Заборонити";
+
+/* Gallery/AlbumGrid.swift */
+"album.counts" = "%@ фото, %@ відео";
+"album.video-length" = "Відео, %@";
+"album.limited" = "Luch бачить лише вибрані вами фото та відео";
+"album.change" = "Змінити";
+"album.select" = "Вибрати";
+"album.select-hint" = "Виберіть фото та відео";
+"album.selected" = "Вибрано: %@";
+"album.show-on-tv" = "Показати на ТБ";
+"album.video-on-tv" = "Відео на телевізорі";
+"album.photo-on-tv" = "Фото на телевізорі";
+
+/* Gallery/TVs.swift */
+"link.stopped" = "Трансляцію зупинено";
+"link.port-busy" = "Дублювання екрана недоступне: порт %@ зайнятий іншим застосунком";
+"link.choose-tv" = "Виберіть телевізор";
+"link.ended-already" = "Трансляція вже закінчилася: код нікуди не надіслано. Почніть дублювання екрана знову.";
+"link.simulator" = "Дублювання екрана недоступне в симуляторі: потрібен iPhone з iOS 27";
+"link.connecting" = "Підключаюся до «%@»";
+"link.allow-on" = "Дозвольте підключення на «%@»";
+"link.type-code" = "Введіть код з екрана «%@»";
+"link.press-allow" = "Натисніть «Дозволити» на «%@»";
+"link.showing" = "Показую на «%@»: %@";
+"link.sealed" = ", зашифровано";
+"link.plain" = ", без шифрування";
+
+/* Gallery/MainView.swift */
+"gallery.albums" = "Альбоми";
+"gallery.recent" = "Нещодавні";
+"gallery.library" = "Фото та відео";
+"gallery.this-device" = "Цей пристрій";
+"gallery.choose-section" = "Виберіть розділ";
+"gallery.access-hint" = "Покажіть їх на телевізорі в оригінальній якості: відео 4K — у 4K, знімок 48 Мп — у роздільності екрана.";
+"gallery.open-access" = "Дозволити доступ";
+"gallery.no-access" = "Немає доступу до фото";
+"gallery.allow-in-settings" = "Дозвольте Luch доступ до фото в Параметрах: до всіх або лише до вибраних.";
+"gallery.open-settings" = "Відкрити Параметри";
+
+/* Broadcast/SampleHandler.swift */
+"ext.open-luch" = "Відкрийте Luch, виберіть телевізор і почніть трансляцію звідти";
+"ext.not-home-network" = "Адреса «%@» (%@) не з домашньої мережі: екран туди не надсилається";
+"ext.pairings-forgotten" = "сполучення трансляції забуто";
+"ext.turned" = "повернуто: %@×%@";
+"ext.connecting" = "підключаюся до «%@»";
+"ext.tv" = "телевізор";
+"ext.allow-on" = "дозвольте підключення на «%@»";
+"ext.type-code" = "введіть у Luch код з екрана «%@»";
+"ext.press-allow" = "натисніть «Дозволити» на «%@»";
+"ext.showing-on" = "показую на %@";
+"ext.plain-old" = ", без шифрування (старий Luch на телевізорі)";
+"ext.encode-error" = "помилка кодування %@";
+"ext.encoder-recreate-failed" = "не вдалося перестворити кодувальник";
+"ext.stopped" = "зупинено";

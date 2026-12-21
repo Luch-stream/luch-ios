@@ -165,7 +165,7 @@ final class GalleryRemote {
         if step.video {
             guard r.playsMedia else {
                 let name = session.receiver.name
-                throw AssetError.unavailable(tr("\(name) не показывает видео", uk: "\(name) не показує відео"))
+                throw AssetError.unavailable(tr("remote.no-video", name))
             }
             let (payload, f) = try await AssetServer.shared.video(up, for: r, client: client, host: host)
             try still(gen)
@@ -175,7 +175,7 @@ final class GalleryRemote {
         } else {
             guard r.showsPhotos else {
                 let name = session.receiver.name
-                throw AssetError.unavailable(tr("\(name) не показывает фото", uk: "\(name) не показує фото"))
+                throw AssetError.unavailable(tr("remote.no-photo", name))
             }
             var items: [PhotoItem] = []
             for p in step.positions {

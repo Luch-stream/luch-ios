@@ -28,4 +28,17 @@ open LuchiOS.xcodeproj
 
 Without signing, for a check: `xcodebuild -project LuchiOS.xcodeproj -scheme LuchiOS -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build`.
 
+## Words
+
+The app's and the broadcast extension's words are in `Sources/SendCore/<lang>.lproj/Localizable.strings`, one file
+per language: Russian (`ru.lproj`, the source) and Ukrainian (`uk.lproj`); the permission prompts are in
+`Sources/<lang>.lproj/InfoPlist.strings`. A phone that has Ukrainian before Russian among its languages gets
+Ukrainian, every other phone Russian; a word missing in Ukrainian is shown in Russian. The code asks by key,
+`tr("tvs.show-on", name)`, `%@` taking the values in order (`Sources/SendCore/Words.swift`).
+
+`python3 scripts/check-words.py` (also run before every build) checks that each language has the source's keys with
+the same `%@`, and that every `tr("key", …)` of the code is in the source with as many values. A new language takes
+its `.lproj` and the language rule (`ScreenSender.prefersUkrainian` in luch-mac's LuchScreenSend, which the shared
+package's own words follow too).
+
 The history up to this repository's start is that of `ios/` in luch-mac.

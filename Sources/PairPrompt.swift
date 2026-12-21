@@ -55,7 +55,7 @@ struct PairCard: View {
                     .foregroundStyle(LuchStyle.primaryText)
                     .frame(maxWidth: .infinity)
                     .textSelection(.enabled)
-                    .accessibilityLabel("Код \(code.map(String.init).joined(separator: " "))")
+                    .accessibilityLabel(tr("pair.code-label", code.map(String.init).joined(separator: " ")))
             }
             Text(detail)
                 .font(.subheadline)
@@ -63,10 +63,10 @@ struct PairCard: View {
                 .fixedSize(horizontal: false, vertical: true)
             HStack(spacing: 10) {
                 Spacer()
-                Button(tr("Отклонить", uk: "Відхилити")) { onAnswer(.deny) }
+                Button(tr("pair.deny")) { onAnswer(.deny) }
                     .buttonStyle(.bordered)
                 if case .allow = pending.question {
-                    Button(tr("Разрешить", uk: "Дозволити")) { onAnswer(.allow) }
+                    Button(tr("pair.allow")) { onAnswer(.allow) }
                         .buttonStyle(.borderedProminent)
                         .tint(LuchStyle.accent)
                         .foregroundStyle(.black)
@@ -82,17 +82,15 @@ struct PairCard: View {
     private var title: String {
         switch pending.question {
         case let .code(sender, _):
-            return tr("\(sender) хочет показать свой экран", uk: "\(sender) хоче показати свій екран")
+            return tr("pair.wants-screen", sender)
         case let .allow(sender, why):
             switch why {
             case .withoutEncryption:
-                return tr("\(sender) хочет подключиться без шифрования", uk: "\(sender) хоче підключитися без шифрування")
+                return tr("pair.wants-plain", sender)
             case .pairWhileShowing:
-                return tr("\(sender) хочет связаться с этим устройством",
-                          uk: "\(sender) хоче сполучитися з цим пристроєм")
+                return tr("pair.wants-link", sender)
             case let .instead(other):
-                return tr("\(sender) хочет показать свой экран вместо \(other)",
-                          uk: "\(sender) хоче показати свій екран замість \(other)")
+                return tr("pair.wants-screen-instead", sender, other)
             }
         }
     }
@@ -100,17 +98,15 @@ struct PairCard: View {
     private var detail: String {
         switch pending.question {
         case .code:
-            return tr("Введите этот код на отправителе. После этого он подключается с шифрованием и больше не спрашивает.",
-                      uk: "Введіть цей код на відправнику. Після цього він підключатиметься з шифруванням і більше не питатиме.")
+            return tr("pair.type-code")
         case let .allow(_, why):
             switch why {
             case .withoutEncryption:
-                return tr("Это старая версия Луча, она не умеет связываться: показанное может увидеть любой в этой сети.",
-                          uk: "Це стара версія Luch, вона не вміє сполучатися: показане може побачити будь-хто в цій мережі.")
+                return tr("pair.old-luch")
             case .pairWhileShowing:
-                return tr("Разрешите, и здесь появится код.", uk: "Дозвольте, і тут з’явиться код.")
+                return tr("pair.allow-for-code")
             case let .instead(other):
-                return tr("Разрешите, и показ \(other) закончится.", uk: "Дозвольте, і показ \(other) закінчиться.")
+                return tr("pair.allow-ends-other", other)
             }
         }
     }

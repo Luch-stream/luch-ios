@@ -74,7 +74,7 @@ final class ScreenMirror: NSObject, Mirroring, SCStreamOutput, SCStreamDelegate,
         watchingPicker = true
         picker.isActive = true
         picker.present()
-        onStatus?(tr("Выберите экран для повтора", uk: "Виберіть екран для дублювання"))
+        onStatus?(tr("mirror.choose-screen"))
     }
 
     /// Held on its side the natural buffer shows the screen sideways: landscape left (the top to the left) is turned
@@ -214,8 +214,7 @@ final class ScreenMirror: NSObject, Mirroring, SCStreamOutput, SCStreamDelegate,
             let wire = ScreenShape.wireSize(naturalWidth: natural.0, naturalHeight: natural.1, shape: shape)
             guard let encoder = self.makeEncoder(wire, codec: agreed, sender: sender) else {
                 let name = codec == "video/avc" ? "H.264" : "HEVC"
-                self.reportEnded(tr("Не удалось запустить кодирование \(name) на этом устройстве",
-                                    uk: "Не вдалося запустити кодування \(name) на цьому пристрої"))
+                self.reportEnded(tr("mirror.encoder-failed", name))
                 return
             }
             self.lock.withLock {
@@ -235,7 +234,7 @@ final class ScreenMirror: NSObject, Mirroring, SCStreamOutput, SCStreamDelegate,
             sender?.sendVideo(frame, ptsUS: pts, keyframe: keyframe)
         }
         encoder.onFirstFrame = { [weak self] size in
-            self?.onStatus?(tr("первый кадр \(size) байт", uk: "перший кадр \(size) байт"))
+            self?.onStatus?(tr("mirror.first-frame", size))
         }
         return encoder
     }

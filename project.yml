@@ -10,7 +10,8 @@ settings:
 options:
   bundleIdPrefix: dev.luch
   # Russian is the app's source language: a phone that has neither Russian nor Ukrainian gets it, in the permission
-  # prompts too (Sources/ru.lproj, Sources/uk.lproj). The words in code choose the same way (Sources/SendCore/Words.swift).
+  # prompts too (Sources/ru.lproj, Sources/uk.lproj). The app's and the extension's words are in
+  # Sources/SendCore/<lang>.lproj/Localizable.strings and choose the same way (Sources/SendCore/Words.swift).
   developmentLanguage: ru
   deploymentTarget:
     iOS: "18.0"
@@ -101,6 +102,12 @@ targets:
     configFiles:
       Debug: Luch.xcconfig
       Release: Luch.xcconfig
+    preBuildScripts:
+      # Every language has the source's keys with the same %@, and every tr("key") of the code is in it.
+      - name: Check the words
+        script: python3 "$SRCROOT/scripts/check-words.py"
+        basedOnDependencyAnalysis: false
+        showEnvVars: false
   LuchBroadcast:
     type: app-extension
     platform: iOS
